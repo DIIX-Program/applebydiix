@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán - Apple Store</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Animation Libs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-premium-gray">
+
+    <div id="navbar-placeholder"></div>
+
+    <main class="pt-5 mt-5">
+        <div class="container px-4">
+            <header class="py-5 text-center reveal">
+                <h1 class="display-section text-gradient mb-0">Thanh toán</h1>
+            </header>
+
+            <div class="row g-5">
+                <!-- Shipping and Payment -->
+                <div class="col-lg-8">
+                    <form id="checkout-form" class="reveal">
+                        <!-- Shipping Section -->
+                        <div class="bg-white p-5 rounded-4 shadow-sm mb-4 border reveal">
+                            <h4 class="display-card mb-4">Chúng tôi nên gửi hàng đến đâu?</h4>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Họ" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Tên" required>
+                                </div>
+                                <div class="col-12">
+                                    <input type="text" class="form-control" placeholder="Địa chỉ giao hàng" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control" placeholder="Địa chỉ Email" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="tel" class="form-control" placeholder="Số điện thoại" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Section -->
+                        <div class="bg-white p-5 rounded-4 shadow-sm mb-4 border reveal">
+                            <h4 class="display-card mb-4">Bạn muốn thanh toán bằng cách nào?</h4>
+                            <div class="form-check custom-option border p-4 rounded-4 mb-3 cursor-pointer d-flex align-items-center active shadow-sm">
+                                <input class="form-check-input ms-0 me-3" type="radio" name="payment" id="pay-momo" checked>
+                                <img src="images/MoMo_Logo_App.svg.png" alt="MoMo" height="32" class="me-3">
+                                <label class="form-check-label w-full cursor-pointer" for="pay-momo">
+                                    <span class="d-block fw-bold">Ví MoMo</span>
+                                    <span class="small text-muted">Thanh toán nhanh chóng, an toàn qua ứng dụng MoMo</span>
+                                </label>
+                            </div>
+                            <div class="form-check custom-option border p-4 rounded-4 mb-3 cursor-pointer d-flex align-items-center">
+                                <input class="form-check-input ms-0 me-3" type="radio" name="payment" id="pay-full">
+                                <label class="form-check-label w-full cursor-pointer" for="pay-full">
+                                    <span class="d-block fw-bold">Thanh toán toàn bộ</span>
+                                    <span class="small text-muted">Sử dụng thẻ tín dụng hoặc thẻ ghi nợ</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-apple w-100 py-4 shadow-lg fs-5 mb-5 mt-3">Đặt hàng với MoMo</button>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="col-lg-4">
+                    <div class="bg-white p-4 rounded-4 shadow-sm sticky-top border reveal" style="top: 100px;">
+                        <h5 class="display-card mb-4 fs-5">Trong túi hàng của bạn</h5>
+                        <div id="checkout-items" class="mb-4">
+                            <!-- Items list injected here -->
+                        </div>
+                        <div class="border-top pt-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Tạm tính</span>
+                                <span id="summary-subtotal" class="fw-bold">0₫</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="text-muted">Vận chuyển</span>
+                                <span class="text-success fw-bold">MIỄN PHÍ</span>
+                            </div>
+                            <div class="d-flex justify-content-between fs-4 fw-800 border-top pt-3">
+                                <span>Tổng cộng</span>
+                                <span id="summary-total">0₫</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('checkout-items');
+            if (cart.length === 0) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-4 border-bottom">
+                    <div class="d-flex align-items-center">
+                        <div class="checkout-img-container me-3">
+                            <img src="${item.image}" alt="">
+                        </div>
+                        <div>
+                            <p class="small fw-bold mb-0">${item.name} <span class="text-muted">x${item.quantity}</span></p>
+                            <p class="text-xs text-muted mb-0 small">${item.selectedColor}</p>
+                        </div>
+                    </div>
+                    <span class="small fw-bold">${formatCurrency(item.price * item.quantity)}</span>
+                </div>
+            `).join('');
+
+            const total = getCartTotal();
+            document.getElementById('summary-subtotal').textContent = formatCurrency(total);
+            document.getElementById('summary-total').textContent = formatCurrency(total);
+
+            document.getElementById('checkout-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Đang chuyển hướng đến MoMo... Cảm ơn bạn đã mua hàng tại Apple Store.');
+                localStorage.removeItem('apple_cart');
+                window.location.href = 'index.html';
+            });
+
+            // GSAP enter
+            if (typeof gsap !== 'undefined') {
+                 gsap.to('.reveal', { opacity: 1, y: 0, duration: 1.2, ease: "power3.out", stagger: 0.1 });
+            }
+        });
+    </script>
+</body>
+</html>
+

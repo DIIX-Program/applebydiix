@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --apple-bg: #ffffff;
+    --apple-text: #1d1d1f;
+    --apple-primary: #0066cc;
+    --apple-gray-100: #f5f5f7;
+    --apple-gray-200: #e8e8ed;
+    --apple-gray-300: #d2d2d7;
+    --apple-gray-400: #86868b;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-full: 980px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--apple-text);
+    background-color: var(--apple-bg);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    line-height: 1.47059;
+    letter-spacing: -0.022em;
+}
+
+/* --- Layout Hacks for BS Grid + Tailwind --- */
+.container {
+    max-width: 1200px !important;
+}
+
+/* --- Premium Typography (Apple Style) --- */
+.display-title {
+    font-size: clamp(40px, 8vw, 80px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+}
+
+.section-title {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+}
+
+/* --- Apple-style Buttons (Custom, avoiding pure utility bloat) --- */
+.btn-apple {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: var(--radius-full);
+    font-weight: 500;
+    font-size: 17px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-apple-primary {
+    background-color: var(--apple-primary);
+    color: #fff;
+}
+
+.btn-apple-primary:hover {
+    background-color: #0077ed;
+    transform: scale(1.02);
+}
+
+.btn-apple-outline {
+    background: transparent;
+    border: 1px solid var(--apple-primary);
+    color: var(--apple-primary);
+}
+
+.btn-apple-outline:hover {
+    background: var(--apple-primary);
+    color: #fff;
+}
+
+/* --- Glassmorphism Navbar --- */
+.nav-glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+/* --- Animations --- */
+.reveal { opacity: 0; transform: translateY(20px); }

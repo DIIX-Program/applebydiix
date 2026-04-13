@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch - Apple Store (Việt Nam)</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Animation Libs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-category="watch">
+
+    <div id="navbar-placeholder"></div>
+
+    <main>
+        <!-- Category Hero -->
+        <section class="hero-category section-padding bg-white">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 text-lg-start text-center mb-5 mb-lg-0 reveal">
+                        <span class="text-primary fw-bold mb-3 d-block fs-5">Cho cuộc sống khỏe mạnh hơn</span>
+                        <h1 class="display-hero text-gradient mb-4">Apple Watch Ultra 2</h1>
+                        <p class="fs-4 text-muted mb-5">Độ sáng màn hình kỷ lục 3000 nit, chip S9 SiP mạnh mẽ và vỏ titan siêu bền bỉ.</p>
+                        <div class="d-flex gap-3 justify-content-lg-start justify-content-center">
+                            <a href="product.html?id=watch-ultra-2" class="btn-apple px-5 py-3">Mua ngay</a>
+                            <a href="#product-grid-section" class="btn-apple-outline px-5 py-3">Chọn mẫu của bạn</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 reveal text-center">
+                        <img src="images/watch2utral.png" alt="Apple Watch" class="img-fluid floating-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Grid Section -->
+        <section id="product-grid-section" class="section-padding bg-premium-gray">
+            <div class="container px-4">
+                <header class="mb-5 text-center reveal">
+                    <h2 class="display-section mb-3">Tất cả mẫu Watch</h2>
+                    <p class="fs-5 text-muted">Bất kể phong cách hay nhu cầu tập luyện, luôn có một chiếc Apple Watch cho bạn.</p>
+                </header>
+
+                <div class="row">
+                    <!-- Filter Panel -->
+                    <aside class="col-lg-3 mb-5">
+                        <div class="filter-sidebar reveal">
+                            <div class="card-premium p-4">
+                                <h5 class="fw-bold mb-4">Bộ lọc</h5>
+                                
+                                <div class="mb-4">
+                                    <label class="form-label small fw-semibold text-muted">Dòng máy</label>
+                                    <select class="form-select-apple w-100" id="series-filter">
+                                        <option value="all">Tất cả Watch</option>
+                                        <option value="watch-ultra">Apple Watch Ultra</option>
+                                        <option value="watch-pro-2">Apple Watch Pro 2</option>
+                                        <option value="watch-series-9">Apple Watch Series 9</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label small fw-semibold text-muted">Khoảng giá tối đa</label>
+                                    <input type="range" class="form-range" id="price-range" min="5000000" max="30000000" step="1000000" value="30000000">
+                                    <div class="d-flex justify-content-between small mt-2">
+                                        <span id="price-value" class="fw-bold text-primary">30.000.000đ</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Product Grid -->
+                    <div class="col-lg-9">
+                        <div class="row g-4" id="product-grid">
+                            <!-- Products will be injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

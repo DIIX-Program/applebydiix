@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Túi hàng - Apple Store Template</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { prefix: 'tw-', corePlugins: { preflight: false } }
+    </script>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body class="tw-bg-gray-50">
+
+    <main class="tw-pt-32">
+        <div class="container">
+            <div class="tw-max-w-4xl tw-mx-auto">
+                <h1 class="tw-text-5xl tw-font-bold tw-mb-12" id="cart-title">Túi hàng của bạn.</h1>
+                
+                <div id="cart-items" class="tw-space-y-6">
+                    <!-- Items -->
+                </div>
+
+                <div id="cart-empty" class="tw-hidden tw-text-center tw-py-20">
+                    <p class="tw-text-2xl tw-text-gray-400 tw-mb-8">Túi hàng của bạn đang trống.</p>
+                    <a href="products.html" class="btn-apple btn-apple-primary">Tiếp tục mua sắm</a>
+                </div>
+
+                <div id="cart-summary" class="tw-mt-12 tw-bg-white tw-p-10 tw-rounded-[2.5rem] tw-shadow-sm">
+                    <div class="tw-flex tw-justify-between tw-mb-4">
+                        <span class="tw-text-gray-500">Tạm tính</span>
+                        <span id="subtotal">0₫</span>
+                    </div>
+                    <div class="tw-flex tw-justify-between tw-mb-8">
+                        <span class="tw-text-gray-500">Vận chuyển</span>
+                        <span class="tw-text-green-600">Miễn phí</span>
+                    </div>
+                    <div class="tw-flex tw-justify-between tw-items-end tw-border-t tw-pt-8">
+                        <span class="tw-text-2xl tw-font-bold">Tổng cộng</span>
+                        <span id="total" class="tw-text-3xl tw-font-bold">0₫</span>
+                    </div>
+                    <a href="checkout.html" class="btn-apple btn-apple-primary tw-w-full tw-mt-10 tw-py-5 tw-text-xl">Thống kê và Thanh toán</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const list = document.getElementById('cart-items');
+            const summary = document.getElementById('cart-summary');
+            const empty = document.getElementById('cart-empty');
+            const fmt = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' });
+
+            const renderCart = () => {
+                const cart = App.state.cart;
+                if (cart.length === 0) {
+                    list.style.display = 'none';
+                    summary.style.display = 'none';
+                    empty.style.display = 'block';
+                    return;
+                }
+
+                list.innerHTML = '';
+                let total = 0;
+                
+                cart.forEach(item => {
+                    total += item.price;
+                    const el = h('div', { className: 'tw-bg-white tw-p-8 tw-rounded-[2rem] tw-flex tw-gap-8' },
+                        h('img', { src: item.images[0], className: 'tw-w-32 tw-h-32 tw-object-contain tw-bg-gray-50 tw-rounded-2xl' }),
+                        h('div', { className: 'tw-flex-1' },
+                            h('div', { className: 'tw-flex tw-justify-between tw-items-start' },
+                                h('div', {},
+                                    h('h3', { className: 'tw-text-2xl tw-font-bold' }, item.name),
+                                    h('p', { className: 'tw-text-sm tw-text-gray-400' }, `${item.color} | ${item.storage}`)
+                                ),
+                                h('button', { 
+                                    className: 'tw-text-red-500 tw-text-sm tw-font-medium',
+                                    onclick: () => App.removeFromCart(item.tempId)
+                                }, 'Xóa')
+                            ),
+                            h('div', { className: 'tw-mt-8 tw-flex tw-justify-between tw-items-center' },
+                                h('div', { className: 'tw-flex tw-items-center tw-gap-4' },
+                                    h('span', { className: 'tw-text-sm' }, 'Số lượng: 1')
+                                ),
+                                h('span', { className: 'tw-text-xl tw-font-bold' }, fmt.format(item.price))
+                            )
+                        )
+                    );
+                    list.appendChild(el);
+                });
+
+                document.getElementById('subtotal').textContent = fmt.format(total);
+                document.getElementById('total').textContent = fmt.format(total);
+            };
+
+            renderCart();
+        });
+    </script>
+</body>
+</html>

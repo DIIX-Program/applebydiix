@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hỗ trợ Apple - Apple Store (Việt Nam)</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Animation Libs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    </style>
+    </style>
+</head>
+
+<body class="bg-white">
+
+    <div id="navbar-placeholder"></div>
+
+    <main>
+        <div class="support-hero py-5 bg-white reveal">
+            <div class="container px-4 py-5 text-center mt-5">
+                <h1 class="display-section mb-3">Hỗ trợ Apple</h1>
+                <p class="fs-4 text-muted reveal">Chúng tôi ở đây để giúp bạn khai thác tối đa thiết bị của mình.</p>
+                <div class="row g-4 py-5 justify-content-center">
+                    <div class="col-md-3 reveal">
+                        <div class="category-chip" onclick="location.href='#'">
+                            <div class="category-icon shadow-sm mb-3">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                                </svg>
+                            </div>
+                            <span class="small fw-semibold">iPhone</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 reveal">
+                        <div class="category-chip" onclick="location.href='#'">
+                            <div class="category-icon shadow-sm mb-3">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                                </svg>
+                            </div>
+                            <span class="small fw-semibold">Mac</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="container px-4">
+            <div class="row g-4 py-5">
+                <div class="col-md-4 reveal">
+                    <div class="card-premium p-5 text-center h-100 border-0 bg-premium-gray">
+                        <h3 class="display-card mb-3 fs-4">Gói bảo hành</h3>
+                        <p class="text-muted small mb-4">Tìm hiểu về AppleCare+ và các tùy chọn bảo hành bổ sung cho thiết bị của bạn.</p>
+                        <a href="#" class="text-primary text-decoration-none fw-semibold">Xem chi tiết ></a>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal">
+                    <div class="card-premium p-5 text-center h-100 border-0 bg-premium-gray">
+                        <h3 class="display-card mb-3 fs-4">Sửa chữa</h3>
+                        <p class="text-muted small mb-4">Lên lịch hẹn tại một Trung tâm bảo mật được ủy quyền của Apple.</p>
+                        <a href="#" class="text-primary text-decoration-none fw-semibold">Bắt đầu yêu cầu ></a>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal">
+                    <div class="card-premium p-5 text-center h-100 border-0 bg-premium-gray">
+                        <h3 class="display-card mb-3 fs-4">Apple ID</h3>
+                        <p class="text-muted small mb-4">Quản lý tài khoản, thay đổi mật khẩu và bảo mật thông tin cá nhân.</p>
+                        <a href="#" class="text-primary text-decoration-none fw-semibold">Quản lý ngay ></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="py-5">
+                <h2 class="display-small fw-bold mb-5 text-center">Câu hỏi thường gặp</h2>
+                <div class="accordion accordion-flush mb-5 mx-auto" id="faqAccordion" style="max-width: 800px;">
+                    <div class="accordion-item border-bottom">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed py-4 fs-5 fw-medium bg-transparent shadow-none"
+                                type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+                                Làm thế nào để kiểm tra tình trạng bảo hành?
+                            </button>
+                        </h2>
+                        <div id="q1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Bạn có thể kiểm tra phạm vi bảo hành bằng cách nhập số sê-ri của mình trên trang web Kiểm tra Phạm vi Bảo hành của Apple hoặc thông qua ứng dụng Hỗ trợ trên thiết bị của bạn.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item border-bottom">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed py-4 fs-5 fw-medium bg-transparent shadow-none"
+                                type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+                                Tôi nên làm gì nếu bị mất iPhone?
+                            </button>
+                        </h2>
+                        <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Sử dụng tính năng "Tìm" (Find My) để định vị thiết bị, đánh dấu là bị mất để khóa thiết bị hoặc xóa dữ liệu từ xa nếu cần thiết.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form reveal mt-5 bg-white border border shadow-sm">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6 mb-4 mb-lg-0">
+                            <h3 class="display-card-sm mb-3">Bạn vẫn cần trợ giúp?</h3>
+                            <p class="text-muted mb-0">Trả lời một vài câu hỏi và chúng tôi sẽ giúp bạn tìm ra giải pháp tốt nhất.</p>
+                        </div>
+                        <div class="col-lg-6 text-lg-end">
+                            <button class="btn-apple px-5 py-3">Liên hệ với chúng tôi</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

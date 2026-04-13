@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Apple ID</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body class="bg-premium-gray">
+    <div id="navbar-placeholder"></div>
+
+    <main class="min-vh-100 d-flex align-items-center justify-content-center py-5">
+        <div class="auth-card bg-white p-5 rounded-5 shadow-sm border reveal" style="max-width: 450px; width: 100%;">
+            <div class="text-center mb-5">
+                <img src="images/Apple_logo_black.svg.png" alt="Apple" height="40" class="mb-4">
+                <h2 class="display-card fs-3 fw-bold">Đăng nhập bằng Apple ID</h2>
+                <p class="text-muted small">Sử dụng Apple ID để truy cập các dịch vụ của Apple.</p>
+            </div>
+
+            <form id="login-form">
+                <div class="form-floating mb-3">
+                    <input type="email" class="form-control rounded-4 border-2" id="loginEmail" placeholder="name@example.com" required>
+                    <label for="loginEmail">Email hoặc Apple ID</label>
+                </div>
+                <div class="form-floating mb-4">
+                    <input type="password" class="form-control rounded-4 border-2" id="loginPassword" placeholder="Password" required>
+                    <label for="loginPassword">Mật khẩu</label>
+                </div>
+                
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="rememberMe">
+                        <label class="form-check-label small text-muted" for="rememberMe">Ghi nhớ</label>
+                    </div>
+                    <a href="#" class="small text-primary text-decoration-none">Quên mật khẩu?</a>
+                </div>
+
+                <button type="submit" class="btn-apple w-100 py-3 shadow-lg mb-4">Đăng nhập</button>
+                
+                <div class="text-center border-top pt-4">
+                    <p class="small text-muted">Bạn chưa có Apple ID? <a href="register.html" class="text-primary text-decoration-none fw-bold">Tạo ID mới ngay.</a></p>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            localStorage.setItem('apple_user', JSON.stringify({ email, name: email.split('@')[0] }));
+            alert('Đăng nhập thành công!');
+            window.location.href = 'index.html';
+        });
+        
+        // GSAP
+        if (typeof gsap !== 'undefined') {
+            gsap.to('.reveal', { opacity: 1, y: 0, duration: 1, ease: 'power3.out' });
+        }
+    </script>
+</body>
+</html>

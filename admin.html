@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản trị Hệ thống - Apple Store</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Animation Libs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .admin-sidebar {
+            width: 280px;
+            height: 100vh;
+            position: fixed;
+            background: #fbfbfd;
+            border-right: 1px solid #d2d2d7;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+        .admin-content {
+            margin-left: 280px;
+            padding: 3rem;
+            min-height: 100vh;
+        }
+        .nav-admin-link {
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            color: #1d1d1f;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 0.5rem;
+            transition: all 0.2s;
+        }
+        .nav-admin-link.active {
+            background: #0071e3;
+            color: white;
+        }
+        .nav-admin-link:hover:not(.active) {
+            background: #e8e8ed;
+        }
+    </style>
+</head>
+<body class="bg-premium-gray">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="d-flex align-items-center gap-2 mb-5">
+            <img src="images/Apple_logo_black.svg.png" alt="Apple" height="24">
+            <span class="fw-bold fs-5">Store Admin</span>
+        </div>
+
+        <nav>
+            <a href="#" class="nav-admin-link active">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                Sản phẩm
+            </a>
+            <a href="#" class="nav-admin-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                Đơn hàng
+            </a>
+        </nav>
+
+        <div class="mt-auto">
+            <a href="index.html" class="nav-admin-link text-muted">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                </svg>
+                Quay lại Cửa hàng
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-content">
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h1 class="display-card mb-1">Quản lý Sản phẩm</h1>
+                <p class="text-muted">Xem, thêm mới và tinh chỉnh danh mục sản phẩm của bạn.</p>
+            </div>
+            <button class="btn-apple" data-bs-toggle="modal" data-bs-target="#productModal">
+                + Thêm sản phẩm
+            </button>
+        </div>
+
+        <!-- Stats -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="bg-white p-4 rounded-4 shadow-sm border">
+                    <p class="small text-muted mb-1">Tổng sản phẩm</p>
+                    <h3 class="fw-bold mb-0" id="total-products">--</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="bg-white p-4 rounded-4 shadow-sm border">
+                    <p class="small text-muted mb-1">Giá trị kho (Linh tính)</p>
+                    <h3 class="fw-bold mb-0">~ 2.5B₫</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Table -->
+        <div class="admin-table-container">
+            <table class="table admin-table mb-0">
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Danh mục</th>
+                        <th>Giá bán</th>
+                        <th>Trạng thái</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-product-list">
+                    <!-- Products will be injected here -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Product Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content rounded-5 border-0 shadow-lg p-3">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold fs-4" id="modalTitle">Thêm Sản phẩm Mới</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="product-form">
+                        <input type="hidden" id="edit-id">
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label class="form-label small fw-bold">Tên sản phẩm</label>
+                                <input type="text" class="form-control rounded-3" id="pName" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold">Danh mục</label>
+                                <select class="form-select rounded-3" id="pCategory">
+                                    <option value="iphone">iPhone</option>
+                                    <option value="mac">Mac</option>
+                                    <option value="ipad">iPad</option>
+                                    <option value="watch">Watch</option>
+                                    <option value="airpods">AirPods</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold">Khẩu hiệu (Tagline)</label>
+                                <input type="text" class="form-control rounded-3" id="pTagline" placeholder="Vd: Titan. Cực Pro.">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Giá bán (VND)</label>
+                                <input type="number" class="form-control rounded-3" id="pPrice" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Ảnh (URL hoặc path)</label>
+                                <input type="text" class="form-control rounded-3" id="pImage" value="images/iphone15pro.png">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold">Mô tả</label>
+                                <textarea class="form-control rounded-3" id="pDesc" rows="3"></textarea>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-top text-end">
+                            <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+                            <button type="submit" class="btn-apple px-4">Lưu sản phẩm</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
